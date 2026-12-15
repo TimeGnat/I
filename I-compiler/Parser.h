@@ -67,7 +67,7 @@ private:
 		case TokenType::LITERAL_STRING:
 			arg = make_unique<Argument <string_view>>(current_val());
 			advance();
-		case TokenType::LITERAL_INT:
+		case TokenType::NUMBER:
 		    arg = make_unique<Argument<int>>(to_int(current_val()));
 			advance();
 				break;
