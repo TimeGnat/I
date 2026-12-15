@@ -5,7 +5,7 @@
 #include <vector>
 #include <memory>
 #include "AST.h"
-
+#include "Split.h"
 class CodeGen {
     std::vector<std::string> global_strings;
     std::string body_ir;
