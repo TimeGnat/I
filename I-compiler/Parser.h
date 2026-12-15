@@ -5,7 +5,7 @@ class Parser
 {
 	size_t pos = 0;
 	Token tokens;
-	
+
 public:
 	vector<unique_ptr<Node>> AST;
 	Parser(Token tokens) : tokens(std::move(tokens)){}
@@ -21,7 +21,7 @@ public:
 			}
 		}
 	}
-	
+
 
 private:
 	bool is_at_end(int n = 0) const
@@ -29,15 +29,15 @@ private:
 		return pos+n >= tokens.values.size();
 	}
 	const string_view current_val() const {
-		
+
 		if (is_at_end()) return "";
 		return tokens.values[pos];
-		
+
 	}
 	TokenType const current_type() const{
-		if (is_at_end())return TokenType::END_STR; 
+		if (is_at_end())return TokenType::END_STR;
 		return tokens.types[pos];
-		
+
 	}
 	void advance()
 	{
@@ -60,13 +60,22 @@ private:
 		advance();
 		expect(TokenType::BRACKET, "(");
 		unique_ptr<Node> arg;
-		
+
 		switch (current_type())
 		{
 		case TokenType::LITERAL_STRING:
 			arg = make_unique<Argument <string_view>>(current_val());
 			advance();
+		case TokenType::LITERAL_INT:
+		    arg = make_unique<Argument<int>>(to_int(current_val()));
+			advance();
 				break;
+        case TokenType::LITERAL_BOOL:
+            arg = make_unique<Argument<int>>(current_val() == "true"? 1:0);
+			advance();
+				break;
+
+
 		default:
 		throw std::runtime_error("Синтаксическая ошибка возле: " + string(current_val()));
 			break;
@@ -77,6 +86,6 @@ private:
 		return make_unique<OUTPUT>(key, move(arg));
 
 	}
-	
+
 };
 
