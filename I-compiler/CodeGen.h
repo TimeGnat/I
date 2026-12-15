@@ -68,6 +68,23 @@ public:
                     // Генерируем вызов printf внутри main
                     body_ir += "  call i32 (ptr, ...) @printf(ptr @.str." + std::to_string(str_id) + ")\n";
                 }
+                else if (auto* int_arg = dynamic_cast<const Argument<int>*>(out->arguments.get()))
+                {
+                    size_t str_id = global_strings.size();
+
+                    // Формат "%d\n\0" (4 байта) для coutln или "%d\0" (3 байта) для cout
+                    if (out->ln) {
+                        global_strings.push_back(
+                        "@.str." + std::to_string(str_id) + " = private unnamed_addr constant [4 x i8] c\"%d\\0A\\00\", align 1"
+                        );
+                    } else {
+                        global_strings.push_back(
+                        "@.str." + std::to_string(str_id) + " = private unnamed_addr constant [3 x i8] c\"%d\\00\", align 1"
+                            );
+                    }// Передаём шаблон формата первым аргументом и само число (int_arg->value) вторым
+                body_ir += "  call i32 (ptr, ...) @printf(ptr @.str." + std::to_string(str_id) +
+               ", i32 " + std::to_string(int_arg->value) + ")\n";
+                }
             }
         }
 
