@@ -1,6 +1,7 @@
 #pragma once
 #include "Token.h"
-#include "AST.h";
+#include "AST.h"
+#include "Split.h"
 class Parser
 {
 	size_t pos = 0;
