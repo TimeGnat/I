@@ -66,14 +66,13 @@ private:
 		{
 		case TokenType::LITERAL_STRING:
 			arg = make_unique<Argument <string_view>>(current_val());
-			advance();
+			
+			break;
 		case TokenType::NUMBER:
 		    arg = make_unique<Argument<int>>(to_int(current_val()));
-			advance();
 				break;
         case TokenType::LITERAL_BOOL:
             arg = make_unique<Argument<int>>(current_val() == "true"? 1:0);
-			advance();
 				break;
 
 
@@ -82,6 +81,7 @@ private:
 			break;
 
 		}
+		advance();
 		expect(TokenType::BRACKET, ")");
 		expect(TokenType::END_STR, ";");
 		return make_unique<OUTPUT>(key, move(arg));
